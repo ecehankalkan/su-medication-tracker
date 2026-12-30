@@ -1,0 +1,39 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+<h3 class="mb-4">Student Dashboard</h3>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">My Orders</h5>
+        <table class="table align-middle">
+            <thead>
+                <tr><th>ID</th><th>Medication</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.medication }}</td>
+                    <td><span class="badge bg-info text-dark">{{ order.status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-muted">You have no orders.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">My Notifications</h5>
+        <ul class="list-group list-group-flush">
+            {% for entry in notifications %}
+            <li class="list-group-item">{{ entry }}</li>
+            {% empty %}
+            <li class="list-group-item text-muted">No notifications yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

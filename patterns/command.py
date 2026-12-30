@@ -22,6 +22,7 @@ class MarkArrivedCommand(Command):
     def execute(self):
         self.previous_state = self.order.state    # geri almak için sakla
         self.order.mark_arrived()
+        return self.order.state != self.previous_state    # state değişti mi?
 
     def undo(self):
         self.order.set_state(self.previous_state)
@@ -36,6 +37,7 @@ class MarkPickedUpCommand(Command):
     def execute(self):
         self.previous_state = self.order.state
         self.order.mark_picked_up()
+        return self.order.state != self.previous_state    # state değişti mi?
 
     def undo(self):
         self.order.set_state(self.previous_state)
@@ -48,8 +50,8 @@ class NurseInvoker:
         self.history = []               # history stack
 
     def execute_command(self, command):
-        command.execute()
-        self.history.append(command)
+        if command.execute():               # sadece başarılı işlemler
+            self.history.append(command)    # geçmişe eklenir
 
     def undo_last(self):
         if len(self.history) == 0:
