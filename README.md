@@ -8,7 +8,7 @@ Ecehan Kalkan (22628)
 
 - Login as a nurse or as a student. There is no password, you only type a name and pick a role.
 - The nurse can create an order, mark it as arrived or picked up, and undo the last action.
-- An order goes Ordered -> Arrived -> PickedUp. If the nurse tries something that does not make sense for the current status, for example picking up a medication that has not arrived, it is rejected and the status stays the same.
+- An order goes Ordered -> Arrived -> PickedUp. If the nurse tries something that does not make sense for the current status, for example picking up a medication that has not arrived, it is rejected, the status stays the same and the page shows a warning.
 - When an order is marked as arrived, the student is notified once. The nurse chooses how: email, in-app alert or SMS.
 - The student sees their own orders and the notifications they got.
 - The nurse page also has a log of every notification that was sent.
@@ -62,5 +62,4 @@ manage.py
 
 - Orders are kept in memory inside `DatabaseManager`, so they are lost when the server stops.
 - Emails are not really sent. Every notification, including email, is printed to the terminal where the server runs.
-- When an action is rejected, the message is printed to the terminal and not shown on the page.
 - Undo changes the order status back, but a notification that was already sent stays in the log, because in real life it cannot be taken back.

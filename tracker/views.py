@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib import messages
 
 from facade import PharmacyFacade
 from factory import NurseCreator, StudentCreator
@@ -59,13 +60,21 @@ def create_order(request):
 
 def mark_arrived(request, order_id):
     if request.method == "POST":
+        order = DatabaseManager.get_instance().get_order(order_id)
+        before = state_name(order)
         facade.mark_arrived(order_id)
+        if state_name(order) == before:      # state değişmediyse işlem reddedilmiştir
+            messages.warning(request, f"Order {order_id} can't be marked as arrived while it is {before}.")
     return redirect("nurse")
 
 
 def mark_picked_up(request, order_id):
     if request.method == "POST":
+        order = DatabaseManager.get_instance().get_order(order_id)
+        before = state_name(order)
         facade.mark_picked_up(order_id)
+        if state_name(order) == before:      # state değişmediyse işlem reddedilmiştir
+            messages.warning(request, f"Order {order_id} can't be marked as picked up while it is {before}.")
     return redirect("nurse")
 
 
